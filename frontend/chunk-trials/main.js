@@ -1,4 +1,6 @@
 import { recipeLabels, recipes } from './recipes.js';
+// 载入发布资料复核面板；它在原试测与回执流程之外独立办理。
+import './review-ui.js';
 
 const TRIALS_KEY = 'bundle-audit-desk:chunk-trials';
 const RECEIPTS_KEY = 'bundle-audit-desk:chunk-trial-receipts';

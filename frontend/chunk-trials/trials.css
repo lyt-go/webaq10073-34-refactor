@@ -12,3 +12,25 @@ button { background: #164d3b; color: white; cursor: pointer; }
 button:disabled { background: #52615d; cursor: default; }
 ul { margin: .5rem 0 0; }
 output { font-weight: 600; }
+fieldset { border: 1px solid #ccdad3; border-radius: .375rem; margin: 1rem 0; padding: .75rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+fieldset label { display: flex; align-items: center; gap: .35rem; }
+legend { padding: 0 .35rem; font-weight: 600; }
+.hint { flex-basis: 100%; margin: 0 0 .25rem; color: #4a5f57; font-size: .9rem; }
+.claim { border: 1px solid #ccdad3; border-radius: .5rem; margin: .75rem 0; padding: .75rem; }
+.claim.selected { border-color: #164d3b; box-shadow: 0 0 0 2px #b9d8cb; }
+.claim header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.claim header code { background: #eef4f0; border-radius: .25rem; padding: .05rem .35rem; font-size: .85rem; }
+.badge { border-radius: 999px; padding: .05rem .55rem; font-size: .8rem; }
+.badge.active { background: #e6f0fa; color: #17498d; }
+.badge.held { background: #fdf0d5; color: #8a5a00; }
+.badge.done { background: #dff0e4; color: #1c5f36; }
+.segments { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.seg { border-radius: .25rem; padding: .15rem .5rem; font-size: .875rem; }
+.seg.present { background: #e8f3ec; color: #1c5f36; }
+.seg.missing { background: #f7e6e6; color: #97302c; }
+.claim-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.handover-operator { max-width: 8rem; }
+.guidance { margin: .5rem 0 0; color: #33473f; }
+.digest-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+.muted { color: #667a71; font-size: .875rem; }
+.mismatch { color: #97302c; font-weight: 600; }

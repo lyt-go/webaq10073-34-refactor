@@ -43,6 +43,46 @@
         <p id="acceptance-status" role="status"></p>
         <button id="export" type="button" disabled>下载试测回执</button>
       </section>
+      <section aria-labelledby="review-title">
+        <h2 id="review-title">发布资料复核</h2>
+        <form id="claim-form">
+          <label>发布版本
+            <select name="release">
+              <option value="A">发布 A（v2.4.0）</option>
+              <option value="B">发布 B（v2.5.0）</option>
+            </select>
+          </label>
+          <label>经办人 <input name="operator" required maxlength="24" placeholder="当班经办人"></label>
+          <label>借用凭据 <select name="credential"></select></label>
+          <button type="submit">开始领取</button>
+        </form>
+        <p id="claim-status" role="status"></p>
+        <div id="claims" aria-live="polite"></div>
+        <fieldset id="availability">
+          <legend>模拟资料返回情况</legend>
+          <p class="hint">取消勾选表示该段登记资料未返回，可用于复核缺口与接手补证。</p>
+          <label><input type="checkbox" name="A-first"> 发布 A 第一段</label>
+          <label><input type="checkbox" name="A-second"> 发布 A 第二段</label>
+          <label><input type="checkbox" name="B-first"> 发布 B 第一段</label>
+          <label><input type="checkbox" name="B-second"> 发布 B 第二段</label>
+        </fieldset>
+        <output id="review-output" aria-live="polite"></output>
+      </section>
+      <section aria-labelledby="guidance-title">
+        <h2 id="guidance-title">签发接手核对</h2>
+        <form id="guidance-form">
+          <label>领取或回执编号 <input name="identifier" required maxlength="64" placeholder="填入编号"></label>
+          <button type="submit">查当前去向</button>
+        </form>
+        <p id="guidance-status" role="status"></p>
+        <form id="receipt-form">
+          <label>已签发记录 <select id="review-receipt"></select></label>
+          <button id="claim-receipt" type="button">领取旧回执</button>
+          <button id="verify-receipt" type="button">核对回执摘要</button>
+        </form>
+        <p id="receipt-status" role="status"></p>
+        <div id="receipt-result" aria-live="polite"></div>
+      </section>
     </main>
     <script type="module" src="./chunk-trials/main.js"></script>
   </body>

@@ -1,3 +1,6 @@
+import { checksumRows } from './checksum.js';
+import { materialStore } from './materials.js';
+
 export const recipeLabels = {
   trace: '依赖路径核对',
   compare: '产物差异核对',
@@ -37,22 +40,23 @@ async function explain(variant) {
   return Object.entries(chinese).map(([key, message]) => `${message} / ${english[key]}`);
 }
 
+// 分段体积报告与校验制品摘要共用同一发布的登记资料：先取到的一段留在缓存里，
+// 后续在同一页面转到完整摘要时直接复用，浏览器不会重传同一发布的分包。
 async function table(variant) {
-  const { default: first } = await import('./register-first.json');
-  const segments = [first];
+  const first = await materialStore.ensure('A', 'first');
+  const segments = [first.rows];
   if (variant === 'detail') {
-    const { default: second } = await import('./register-second.json');
-    segments.push(second);
+    const second = await materialStore.ensure('A', 'second');
+    segments.push(second.rows);
   }
   return segments.flatMap(segment => segment.map(({ name, bytes }) => `${name} · ${bytes} B`));
 }
 
 async function digest(variant) {
-  const { checksumRows } = await import('./checksum.js');
-  const { default: first } = await import('./register-first.json');
-  if (variant === 'interactive') return checksumRows(first);
-  const { default: second } = await import('./register-second.json');
-  return checksumRows([...first, ...second]);
+  const first = await materialStore.ensure('A', 'first');
+  if (variant === 'interactive') return checksumRows(first.rows);
+  const second = await materialStore.ensure('A', 'second');
+  return checksumRows([...first.rows, ...second.rows]);
 }
 
 export const recipes = { trace, compare, explain, table, digest };
